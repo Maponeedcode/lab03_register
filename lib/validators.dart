@@ -1,5 +1,4 @@
 final _digits = RegExp(r'^\d+$');
-final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 String? validateName(String? value) {
   final text = value?.trim() ?? '';
@@ -16,18 +15,7 @@ String? validateStudentId(String? value) {
   return null;
 }
 
-String? validateEmail(String? value) {
-  final text = value?.trim() ?? '';
-  if (text.isEmpty) return 'Required';
-  if (!_email.hasMatch(text)) return 'Invalid email';
-  return null;
-}
 
-String? validateYear(String? value) {
-  final text = value?.trim() ?? '';
-  if (text.isEmpty) return 'Required';
-  final year = int.tryParse(text);
-  if (year == null) return 'Numbers only';
-  if (year < 1 || year > 8) return 'Must be 1–8';
-  return null;
-}
+String? validateEmail(String? value) => null;
+
+String? validateYear(String? value) => null;
