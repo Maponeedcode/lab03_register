@@ -41,24 +41,11 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
-  void _register() {
-    if (!_formKey.currentState!.validate()) return;
-    final name = _name.text.trim();
-    final id = _id.text.trim();
-    setState(() => _count++);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Registered: $name ($id)')),
-    );
-    for (final c in [_name, _id, _email, _year]) {
-      c.clear();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lab L3 - 67129536'), 
+        title: const Text('Lab L3 - 67129536'), // <-- เปลี่ยนเป็นรหัสของ Mapo
       ),
       body: Form(
         key: _formKey,
@@ -87,7 +74,7 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: _register,
+              onPressed: () => _formKey.currentState!.validate(),
               child: const Text('Register'),
             ),
             const SizedBox(height: 16),
